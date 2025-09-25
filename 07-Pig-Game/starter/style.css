@@ -1,0 +1,345 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: inherit;
+}
+
+html {
+  font-size: 62.5%;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 400;
+  height: 100vh;
+  color: #333;
+  background-image: url('bg.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Background decorative elements */
+body::before {
+  content: '';
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background-image: url('./img/bg.png');
+  top: 10%;
+  left: 15%;
+  animation: float 6s ease-in-out infinite;
+}
+
+body::after {
+  content: '';
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background-image: url('./img/bg.png');
+
+  bottom: 20%;
+  right: 20%;
+  animation: float 8s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+/* Additional background shapes */
+.bg-shape {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(34, 197, 94, 0.08) 0%,
+    transparent 70%
+  );
+}
+
+.bg-shape:nth-child(1) {
+  width: 120px;
+  height: 120px;
+  top: 60%;
+  left: 10%;
+  animation: float 10s ease-in-out infinite;
+}
+
+.bg-shape:nth-child(2) {
+  width: 80px;
+  height: 80px;
+  top: 15%;
+  right: 30%;
+  animation: float 7s ease-in-out infinite reverse;
+}
+
+/* LAYOUT */
+main {
+  position: relative;
+  width: 100rem;
+  height: 60rem;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15),
+    0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  z-index: 10;
+}
+
+.player {
+  flex: 50%;
+  padding: 9rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.3s ease;
+  background: transparent;
+}
+
+/* ELEMENTS */
+.name {
+  position: relative;
+  font-size: 4rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  word-spacing: 2px;
+  font-weight: 300;
+  margin-bottom: 1rem;
+  color: #64748b;
+}
+
+.score {
+  font-size: 8rem;
+  font-weight: 300;
+  color: #3b82f6;
+  margin-bottom: auto;
+}
+
+/* Active Player Styles */
+.player--active {
+  background: linear-gradient(
+    135deg,
+    rgba(59, 130, 246, 0.08) 0%,
+    rgba(147, 197, 253, 0.05) 100%
+  );
+  border-radius: 16px;
+  position: relative;
+}
+
+.player--active::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: 2px solid #3b82f6;
+  border-radius: 16px;
+  opacity: 0.3;
+}
+
+.player--active .name {
+  font-weight: 600;
+  color: #1e40af;
+}
+
+.player--active .score {
+  font-weight: 500;
+  color: #2563eb;
+}
+
+.player--active .current {
+  opacity: 1;
+  transform: scale(1.02);
+}
+
+/* Current Score Box */
+.current {
+  background: #3b82f6;
+  opacity: 0.9;
+  border-radius: 12px;
+  color: #ffffff;
+  width: 65%;
+  padding: 2.5rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.25);
+}
+
+.current-label {
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  font-size: 1.4rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+.current-score {
+  font-size: 3.5rem;
+  font-weight: 600;
+}
+
+/* BUTTONS */
+.btn {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #475569;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  font-family: inherit;
+  font-size: 1.6rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: all 0.2s ease;
+
+  padding: 1.2rem 3rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.btn::first-letter {
+  font-size: 2rem;
+  display: inline-block;
+  margin-right: 0.5rem;
+  font-weight: 600;
+}
+
+.btn--new {
+  top: 4rem;
+  background: #22c55e;
+  color: white;
+  border: 1px solid #16a34a;
+}
+
+.btn--roll {
+  top: 39.3rem;
+  background: #f59e0b;
+  color: white;
+  border: 1px solid #d97706;
+}
+
+.btn--hold {
+  top: 46.1rem;
+  background: #ef4444;
+  color: white;
+  border: 1px solid #dc2626;
+}
+
+.btn:hover {
+  transform: translate(-50%, -2px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn--new:hover {
+  background: #16a34a;
+  box-shadow: 0 8px 15px rgba(34, 197, 94, 0.3);
+}
+
+.btn--roll:hover {
+  background: #d97706;
+  box-shadow: 0 8px 15px rgba(245, 158, 11, 0.3);
+}
+
+.btn--hold:hover {
+  background: #dc2626;
+  box-shadow: 0 8px 15px rgba(239, 68, 68, 0.3);
+}
+
+.btn:active {
+  transform: translate(-50%, 0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+}
+
+/* DICE */
+.dice {
+  position: absolute;
+  left: 50%;
+  top: 16.5rem;
+  transform: translateX(-50%);
+  height: 10rem;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.dice:hover {
+  transform: translateX(-50%) translateY(-2px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* WINNER STYLES */
+.player--winner {
+  background: linear-gradient(
+    135deg,
+    rgba(34, 197, 94, 0.1) 0%,
+    rgba(134, 239, 172, 0.05) 100%
+  );
+  border-radius: 16px;
+  position: relative;
+}
+
+.player--winner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: 2px solid #22c55e;
+  border-radius: 16px;
+  opacity: 0.6;
+}
+
+.player--winner .name {
+  font-weight: 700;
+  color: #15803d;
+}
+
+.player--winner .score {
+  color: #16a34a;
+}
+
+/* Subtle grid pattern overlay */
+main::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: linear-gradient(
+      rgba(148, 163, 184, 0.03) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+  background-size: 20px 20px;
+  pointer-events: none;
+}
